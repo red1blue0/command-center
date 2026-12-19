@@ -1,0 +1,319 @@
+# Implementation plan: AI management layer (provider edition)
+# Source: "Botbotique Workforce Command Center: Product Brief", lean plan.
+# Each sprint becomes a GitHub milestone; each task becomes an issue in it.
+# A sprint's progress = closed tasks / all tasks in that sprint, recalculated
+# by .github/workflows/sprint-progress.yml every time a PR is merged.
+# Edit this file, then re-run scripts/bootstrap_plan.py: it only adds what is missing.
+
+labels:
+  - {name: sales,     color: "1D76DB", description: "Partners, pricing, outreach"}
+  - {name: discovery, color: "7C5CFF", description: "AI discovery scan and product"}
+  - {name: core,      color: "0E8A16", description: "Multi-client core, gateway, data layer"}
+  - {name: console,   color: "5319E7", description: "Provider console and owner app"}
+  - {name: security,  color: "B60205", description: "Security, networking, testing"}
+  - {name: ops,       color: "FBCA04", description: "Hosting, billing, legal, admin"}
+  - {name: docs,      color: "C5DEF5", description: "Specs, runbooks, write-ups"}
+  - {name: gate,      color: "000000", description: "Go or stop decision"}
+
+sprints:
+  - number: 0
+    name: Setup and founding-partner kit
+    start: 2027-01-04
+    end: 2027-01-15
+    stage: 1. Founding partners
+    goal: Repo, tracking and the pitch materials are ready before outreach starts.
+    tasks:
+      - {title: "Create monorepo with protected main, CI and PR template", labels: [ops], done: "Repo exists, main needs a reviewed PR, CI runs on every PR"}
+      - {title: "Turn on sprint progress tracking", labels: [ops], done: "Bootstrap run, progress issue pinned, first merge updates it"}
+      - {title: "Write CLAUDE.md and AGENTS.md", labels: [docs], done: "Both agents follow the same conventions, test commands and PR rules"}
+      - {title: "Confirm outside-business and IP terms with current employer", labels: [ops], done: "Written answer on file before any deposit is taken"}
+      - {title: "Founding-partner one-pager and deposit terms", labels: [sales], done: "One page: offer, deposit amount, credit, refund terms"}
+      - {title: "Mockup walkthrough script for partner calls", labels: [sales], done: "15-minute demo flow using the four mockups"}
+
+  - number: 1
+    name: Founding-partner outreach
+    start: 2027-01-18
+    end: 2027-01-29
+    stage: 1. Founding partners
+    goal: Twenty MSPs contacted, calls booked, deposit payments ready.
+    tasks:
+      - {title: "Build target list of 20 MSPs", labels: [sales], done: "Name, size, region, contact, why they fit"}
+      - {title: "Send outreach and book discovery calls", labels: [sales], done: "At least 8 calls booked"}
+      - {title: "Set up deposit invoicing", labels: [ops], done: "A partner can pay a deposit by card or ACH"}
+      - {title: "Create Microsoft 365 test tenant with seeded AI apps", labels: [discovery], done: "Tenant has 10+ AI apps with mixed permissions to scan"}
+      - {title: "Spike: read enterprise apps and OAuth grants via Graph", labels: [discovery], done: "Script lists apps, grants and scopes from the test tenant"}
+
+  - number: 2
+    name: Scan script v1
+    start: 2027-02-01
+    end: 2027-02-12
+    stage: 1. Founding partners
+    goal: A read-only script an MSP can run with its own admin access.
+    tasks:
+      - {title: "Scan script: apps, OAuth grants, permissions, last sign-in", labels: [discovery], done: "Runs read-only against a tenant, writes one JSON results file"}
+      - {title: "AI vendor catalog v1", labels: [discovery], done: "Known AI apps and app IDs mapped to vendor and category, 100+ entries"}
+      - {title: "MSP runbook for running the scan", labels: [docs], done: "A technician can run it in under 15 minutes from the runbook alone"}
+      - {title: "Template terms of service and data agreement", labels: [ops], done: "Templates adapted for scan services, ready to sign"}
+      - {title: "Security review of the scan script", labels: [security], done: "Read-only scopes verified, no secrets stored, review notes in repo"}
+      - {title: "Gate: three founding deposits", labels: [gate, sales], done: "Three deposits paid, or offer reworked per stop rule"}
+
+  - number: 3
+    name: Exposure report v1
+    start: 2027-02-15
+    end: 2027-02-26
+    stage: 2. Manual exposure scans
+    goal: Results file becomes a one-page report a client understands.
+    tasks:
+      - {title: "Risk scoring rules v1", labels: [discovery], done: "Each finding scored on data access, write scope, vendor terms, owner, staleness"}
+      - {title: "Report generator: results JSON to one-page PDF", labels: [discovery], done: "One command turns a results file into the branded report"}
+      - {title: "Sample report from the test tenant", labels: [sales], done: "Shareable sample used in partner calls"}
+      - {title: "Set assessment price and MSP resale guidance", labels: [sales], done: "Price per scan and suggested resale price agreed with partners"}
+      - {title: "First paid scans scheduled", labels: [sales], done: "At least 3 client scans booked"}
+      - {title: "Buy tech E&O insurance at first paid scan", labels: [ops], done: "Policy active before the first paid report is delivered"}
+
+  - number: 4
+    name: Scans in market, round one
+    start: 2027-03-01
+    end: 2027-03-12
+    stage: 2. Manual exposure scans
+    goal: First real scans delivered and walked through with clients.
+    tasks:
+      - {title: "Deliver scans 1 to 4", labels: [discovery, sales], done: "Four reports delivered and reviewed with each client"}
+      - {title: "Expand AI vendor catalog from real findings", labels: [discovery], done: "Every unknown app from scans 1 to 4 classified"}
+      - {title: "Log findings and client reactions", labels: [sales], done: "Per scan: findings, surprises, follow-up asked for"}
+      - {title: "Fix scan script issues found in the field", labels: [discovery], done: "All field issues closed or ticketed"}
+
+  - number: 5
+    name: Report v2 and automation
+    start: 2027-03-15
+    end: 2027-03-26
+    stage: 2. Manual exposure scans
+    goal: Faster, clearer reports based on what clients reacted to.
+    tasks:
+      - {title: "Report v2 from client feedback", labels: [discovery], done: "Top three feedback points addressed"}
+      - {title: "Automate results-to-report in one step", labels: [discovery], done: "Report produced in under 5 minutes per scan"}
+      - {title: "Add remediation steps per finding", labels: [discovery], done: "Each finding type has a fix-it step the MSP can bill for"}
+      - {title: "Deliver scans 5 to 7", labels: [discovery, sales], done: "Three more reports delivered"}
+
+  - number: 6
+    name: Scans in market, round two
+    start: 2027-03-29
+    end: 2027-04-09
+    stage: 2. Manual exposure scans
+    goal: Ten scans done and the scan gate decided.
+    tasks:
+      - {title: "Deliver scans 8 to 10", labels: [discovery, sales], done: "Ten scans delivered in total"}
+      - {title: "Gate: at least 5 of 10 scans paid", labels: [gate, sales], done: "Gate met, or price, report or buyer changed per stop rule"}
+      - {title: "Write up scan results for partners", labels: [docs, sales], done: "Anonymized summary: average findings per client, top risks"}
+      - {title: "Ask partners what ongoing monitoring is worth", labels: [sales], done: "Price range for monitoring per client per month"}
+
+  - number: 7
+    name: Discovery product specs
+    start: 2027-04-12
+    end: 2027-04-23
+    stage: 2. Manual exposure scans
+    goal: Specs ready so building starts the day after the go call.
+    tasks:
+      - {title: "Spec: tenant model with row-level security", labels: [core, docs], done: "Provider, client, agent tables and access rules written up"}
+      - {title: "Spec: finding and event schema v1", labels: [core, docs], done: "Versioned schema shared with the launch effort"}
+      - {title: "Spec: Microsoft 365 connector and consent flow", labels: [discovery, docs], done: "Multi-tenant app, scopes, consent and token handling"}
+      - {title: "Spec: hosting, network and backups", labels: [security, docs], done: "Cloud layout, firewall rules, TLS, backup and restore plan"}
+      - {title: "Apply for startup cloud credits", labels: [ops], done: "Applications sent to Microsoft, AWS and Google programs"}
+
+  - number: 8
+    name: Pre-sell monitoring
+    start: 2027-04-26
+    end: 2027-05-07
+    stage: 2. Manual exposure scans
+    goal: Monitoring sold before it is built.
+    tasks:
+      - {title: "Monitoring offer and price sheet", labels: [sales], done: "Per-client monthly price with partner margin"}
+      - {title: "Convert scanned clients to monitoring pre-orders", labels: [sales], done: "Signed pre-orders counted toward the 20-client gate"}
+      - {title: "Click-through prototype of review queue and alerts", labels: [console], done: "Partners have reacted to it on calls"}
+      - {title: "Continue scans for new clients", labels: [discovery, sales], done: "Scans keep running for any new client"}
+
+  - number: 9
+    name: Go call
+    start: 2027-05-10
+    end: 2027-05-28
+    stage: 2. Manual exposure scans
+    goal: Bundle go or no-go decided, build plan confirmed.
+    tasks:
+      - {title: "Gate: bundle go or no-go", labels: [gate], done: "Launch plan pilot bar reviewed, decision recorded"}
+      - {title: "Confirm sprint 10 to 12 scope from pre-orders", labels: [docs], done: "Scope trimmed to what pre-orders need"}
+      - {title: "Set up staging environment", labels: [security, ops], done: "Staging live with network rules and TLS per spec"}
+
+  - number: 10
+    name: Discovery product foundation
+    start: 2027-06-01
+    end: 2027-06-11
+    stage: 3. Discovery product
+    goal: Hosted app skeleton with tenants and the Microsoft 365 connector.
+    tasks:
+      - {title: "App skeleton: sign-in, roles, provider and client tenants", labels: [core], done: "Provider admin can add a client workspace"}
+      - {title: "Row-level security on every table", labels: [core, security], done: "Tests prove one client never reads another's data"}
+      - {title: "Microsoft 365 connector with admin consent", labels: [discovery], done: "A client tenant connects read-only through consent"}
+      - {title: "Port scan script logic into the scan service", labels: [discovery], done: "Hosted scan matches the script's results on the test tenant"}
+
+  - number: 11
+    name: Inventory and review queue
+    start: 2027-06-14
+    end: 2027-06-25
+    stage: 3. Discovery product
+    goal: Findings land in an inventory people can act on.
+    tasks:
+      - {title: "Inventory per client with risk scores", labels: [discovery, console], done: "List view with filters by risk, vendor, owner"}
+      - {title: "Review queue: allow, block, assign owner", labels: [console], done: "Decision is saved with who and when"}
+      - {title: "Block revokes consent after approval", labels: [discovery, security], done: "Approved block removes the app's grant in the test tenant"}
+      - {title: "Scheduled rescans", labels: [discovery], done: "Daily rescan per client, new findings flagged"}
+
+  - number: 12
+    name: Alerts and first ship
+    start: 2027-06-28
+    end: 2027-07-09
+    stage: 3. Discovery product
+    goal: Discovery product in partners' hands.
+    tasks:
+      - {title: "Alerts by email and Teams for new risky findings", labels: [discovery], done: "Alert arrives within an hour of a rescan"}
+      - {title: "Report export from the product", labels: [discovery], done: "Same one-page report, generated in-app"}
+      - {title: "Security review and fixes before ship", labels: [security], done: "Automated scan clean, cross-review by second agent, fixes merged"}
+      - {title: "Onboard founding partners", labels: [sales], done: "All founding partners have connected at least one client"}
+      - {title: "Track monitoring gate: 3 partners, 20 clients", labels: [gate, sales], done: "Count reported weekly in the progress issue"}
+
+  - number: 13
+    name: Multi-client core
+    start: 2027-07-12
+    end: 2027-07-23
+    stage: 4. Core, gateway, console
+    goal: Full provider, client, agent hierarchy and event intake.
+    tasks:
+      - {title: "Agent records under each client", labels: [core], done: "Discovered and registered agents share one model"}
+      - {title: "Provider staff roles and client-owner invites", labels: [core, security], done: "Roles enforced in API and UI"}
+      - {title: "Ingest gateway with per-tenant keys", labels: [core], done: "Events accepted, validated and queued per tenant"}
+      - {title: "Event schema v1 with dead-letter review", labels: [core], done: "Bad events held for review, not dropped"}
+
+  - number: 14
+    name: Gateway and wider discovery
+    start: 2027-07-26
+    end: 2027-08-06
+    stage: 4. Core, gateway, console
+    goal: Agent actions can be held, approved or blocked.
+    tasks:
+      - {title: "Gateway: hold, approve, block an agent action", labels: [core, security], done: "End-to-end test with a sample agent"}
+      - {title: "Discovery from sign-in logs", labels: [discovery], done: "AI services seen in sign-ins appear in the inventory"}
+      - {title: "First agent platform connector", labels: [core], done: "Flows calling AI models listed per client"}
+      - {title: "First model vendor connector", labels: [core], done: "API keys and last use listed per client"}
+
+  - number: 15
+    name: Provider console, part one
+    start: 2027-08-09
+    end: 2027-08-20
+    stage: 4. Core, gateway, console
+    goal: One view across every client.
+    tasks:
+      - {title: "Multi-client view sorted by risk", labels: [console], done: "Matches the provider console mockup"}
+      - {title: "Policy templates applied across clients", labels: [console, core], done: "A rule set once applies to all selected clients"}
+      - {title: "Agents by vendor roll-up", labels: [console], done: "Counts per vendor across clients"}
+
+  - number: 16
+    name: Provider console, part two
+    start: 2027-08-23
+    end: 2027-09-03
+    stage: 4. Core, gateway, console
+    goal: Drift, access and incidents visible.
+    tasks:
+      - {title: "Policy drift detection", labels: [console, core], done: "Clients off template are flagged with the difference"}
+      - {title: "Access map", labels: [console, security], done: "Which agent holds which permissions, over-broad flagged"}
+      - {title: "Incidents across clients", labels: [console], done: "Incident list with severity, client and timeline"}
+
+  - number: 17
+    name: Ticketing and client reports
+    start: 2027-09-06
+    end: 2027-09-17
+    stage: 4. Core, gateway, console
+    goal: Fits how MSPs already work.
+    tasks:
+      - {title: "Ticketing integration for first partners' tool", labels: [console], done: "Incidents open tickets in the partner's service desk"}
+      - {title: "Monthly client report", labels: [console], done: "Branded monthly report per client generated"}
+      - {title: "Second model vendor connector", labels: [core], done: "Same coverage as the first"}
+      - {title: "Gate: monitoring revenue covers running cost", labels: [gate], done: "Met, or gateway and console held per stop rule"}
+
+  - number: 18
+    name: Beta readiness
+    start: 2027-09-20
+    end: 2027-10-01
+    stage: 5. Design partner beta
+    goal: Safe to route real client actions through the gateway.
+    tasks:
+      - {title: "In-house penetration test", labels: [security], done: "Tenant isolation, auth, API, admin connections and gateway tested"}
+      - {title: "Fix and retest pen test findings", labels: [security], done: "All high and critical findings fixed and retested"}
+      - {title: "Security summary for partners", labels: [security, docs], done: "Short write-up of scope, findings and fixes"}
+      - {title: "Backup and restore drill", labels: [security, ops], done: "Restore tested and timed"}
+      - {title: "Beta onboarding guide", labels: [docs], done: "A partner can onboard a client without a call"}
+
+  - number: 19
+    name: Beta, weeks one and two
+    start: 2027-10-04
+    end: 2027-10-15
+    stage: 5. Design partner beta
+    goal: Partners using the full layer with real clients.
+    tasks:
+      - {title: "Onboard beta partners to gateway and console", labels: [sales], done: "Every beta partner active with at least two clients"}
+      - {title: "Weekly beta check-ins", labels: [sales], done: "Notes and requests logged each week"}
+      - {title: "Fix beta-blocking issues", labels: [core, console], done: "No open blocking issues at sprint end"}
+
+  - number: 20
+    name: Beta, weeks three and four
+    start: 2027-10-18
+    end: 2027-10-29
+    stage: 5. Design partner beta
+    goal: Beta feedback in, pricing set.
+    tasks:
+      - {title: "Top beta requests built", labels: [core, console], done: "Top three requests shipped"}
+      - {title: "Full-layer pricing and partner margin", labels: [sales], done: "Price sheet partners agree to"}
+      - {title: "Billing design", labels: [ops], done: "Per-client billing flow designed"}
+
+  - number: 21
+    name: Launch build
+    start: 2027-11-01
+    end: 2027-11-12
+    stage: 5. Design partner beta
+    goal: Everything a new provider needs to start alone.
+    tasks:
+      - {title: "Self-serve provider signup", labels: [console], done: "New provider signs up and adds a client unaided"}
+      - {title: "Per-client billing live", labels: [ops], done: "Cards charged monthly per client"}
+      - {title: "Marketing site and launch material", labels: [sales], done: "Site, pricing page and launch post ready"}
+      - {title: "Gate: two partners pay for the full layer", labels: [gate, sales], done: "Two paid, or beta stays discovery-only"}
+
+  - number: 22
+    name: Provider edition launch
+    start: 2027-11-15
+    end: 2027-11-26
+    stage: 6. Launch and full modules
+    goal: Provider edition live.
+    tasks:
+      - {title: "Go live and announce", labels: [sales, ops], done: "Launch post out, signups open"}
+      - {title: "Standby region and status page", labels: [security, ops], done: "Failover tested, status page public"}
+      - {title: "Launch week support rota", labels: [ops], done: "Every new provider contacted within a day"}
+
+  - number: 23
+    name: First full-platform module
+    start: 2027-11-29
+    end: 2027-12-10
+    stage: 6. Launch and full modules
+    goal: The module partners asked for most.
+    tasks:
+      - {title: "Partner vote on next modules", labels: [sales], done: "Ranked list from paying partners"}
+      - {title: "Build top-voted module", labels: [core, console], done: "Shipped to all providers"}
+      - {title: "Marketplace listing, if partners ask", labels: [sales], done: "Listing started, or deferred with reason"}
+
+  - number: 24
+    name: Second module and 2028 plan
+    start: 2027-12-13
+    end: 2027-12-24
+    stage: 6. Launch and full modules
+    goal: Year closed out, next year planned.
+    tasks:
+      - {title: "Build second-voted module", labels: [core, console], done: "Shipped to all providers"}
+      - {title: "Year-end retro", labels: [docs], done: "What worked, what to drop, written up"}
+      - {title: "2028 plan including self-hosted package decision", labels: [docs, gate], done: "Plan and sprints for Q1 2028 in this file"}

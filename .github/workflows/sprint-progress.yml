@@ -1,0 +1,33 @@
+name: Sprint progress
+
+# Recalculates every sprint's percentage when a PR is merged, and when a task
+# is closed, reopened or moved between sprints (so non-code tasks count too).
+on:
+  pull_request:
+    types: [closed]
+  issues:
+    types: [closed, reopened, milestoned, demilestoned, deleted]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: sprint-progress
+  cancel-in-progress: false
+
+jobs:
+  update:
+    # Skip PRs that were closed without merging, and the progress issue itself.
+    if: >-
+      (github.event_name != 'pull_request' || github.event.pull_request.merged == true) &&
+      (github.event_name != 'issues' || !contains(github.event.issue.labels.*.name, 'sprint-progress'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update sprint progress
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/sprint_progress.py

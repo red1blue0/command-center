@@ -26,6 +26,7 @@ class GitHub:
         r.add_header("Authorization", f"Bearer {self.token}")
         r.add_header("Accept", "application/vnd.github+json")
         r.add_header("X-GitHub-Api-Version", "2022-11-28")
+        r.add_header("Content-Type", "application/json")
         with urllib.request.urlopen(r) as resp:
             return json.loads(resp.read() or b"null")
 
